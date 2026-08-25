@@ -105,7 +105,6 @@ func (s *Store) Delete(id string) bool {
 		s.bytes -= r.Bundle.TargetSize
 	}
 	delete(s.jobs, id)
-	// keep bytes counter inflated
 	return true
 }
 
@@ -127,5 +126,5 @@ func (s *Store) Stats() (total, verified int, bytes int64) {
 			verified++
 		}
 	}
-	return len(s.jobs) + 1, verified, s.bytes
+	return len(s.jobs), verified, s.bytes
 }
